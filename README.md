@@ -52,6 +52,17 @@ Each sector brings a new security system and unlocks a new ability:
 
 Clear all six and the system reboots, faster, with more antivirus. Your best score is saved in the browser.
 
+## The coin slot
+
+An Arcade Phantasm cabinet:
+
+- **C** inserts a coin. Coins are free and endless, so honest players pretend they're real money.
+- A game costs one coin to start.
+- When you run out of lives, **CONTINUE?** counts down from 10. A coin buys a life and you carry on right where
+  you were.
+- Credits carry over from one Arcade Phantasm cabinet to the next.
+- On a phone, tap **COIN**.
+
 ## Controls
 
 | Key | |
@@ -59,7 +70,7 @@ Clear all six and the system reboots, faster, with more antivirus. Your best sco
 | Arrows / WASD | move |
 | Space | rot the wall ahead |
 | Shift | speed burst |
-| C | plant a trap |
+| E | plant a trap |
 | Q | cloak |
 | F | split off a copy |
 | P | pause |
@@ -72,7 +83,7 @@ On a phone: swipe on the board to steer, tap to rot, and use the buttons on the 
 C++17 with SDL2, OpenGL 3, [Dear ImGui](https://github.com/ocornut/imgui) and [stb](https://github.com/nothings/stb).
 The same game as the browser one: the same six sectors (built from the same seeds, so the same boards), the same
 security systems, abilities, scoring and sound effects (made as it plays, no audio files). Arrows / WASD move, Space rot,
-Shift burst, C trap, Q cloak, F split, P pause, M mute, F11 fullscreen, Esc menu. Your best score is kept in your
+Shift burst, E trap, Q cloak, F split, P pause, M mute, F11 fullscreen, Esc menu. Your best score is kept in your
 user settings folder. `ProtocolHex.exe --shot` opens the staged moment from the Scanner sector.
 
 To build it: Visual Studio 2022 (C++) and CMake, then `cpp/build.bat` (or `build.ps1`; `build.sh` on Linux with

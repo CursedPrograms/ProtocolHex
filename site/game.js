@@ -29,7 +29,7 @@
       intro: "System Restore undoes your corruption, wave after wave.", tip: "Rot into the four restore points and infect them to break it." }
   ];
   var ABIL = [
-    { id: "rot", key: "SPACE", name: "ROT" }, { id: "burst", key: "SHIFT", name: "BURST" }, { id: "trap", key: "C", name: "TRAP" },
+    { id: "rot", key: "SPACE", name: "ROT" }, { id: "burst", key: "SHIFT", name: "BURST" }, { id: "trap", key: "E", name: "TRAP" },
     { id: "cloak", key: "Q", name: "CLOAK" }, { id: "split", key: "F", name: "SPLIT" }
   ];
 
@@ -807,11 +807,19 @@
       return true;
     }
     if (state === "won" && stateT > 1) { cycle++; loadSector(0); return true; }
-    if (state === "over" && stateT > 1) { newGame(); return true; }
+    if (state === "over" && stateT > 1) { if (Cabinet.pay()) newGame(); return true; }
     return false;
   }
+  // the coin slot (coin.js): a coin to start, a coin to carry on
+  Cabinet.init({
+    over: function () { return started && state === "over"; },
+    idle: function () { return !started || state === "over"; },
+    resume: function () { lives = 1; spawnPlayer(); state = "play"; stateT = 0; }
+  });
+
   function startGame() {
     if (started) return;
+    if (!Cabinet.pay()) return;
     started = true;
     splash.classList.add("gone");
     document.body.classList.add("playing");
@@ -830,7 +838,7 @@
     else if (KEYDIR[k]) steer(KEYDIR[k]);
     else if (k === " ") doRot();
     else if (k === "shift") doBurst();
-    else if (k === "c") doTrap();
+    else if (k === "e") doTrap();
     else if (k === "q") doCloak();
     else if (k === "f") doSplit();
     else return;
